@@ -32,19 +32,22 @@ File: `src/main/resources/application.properties`
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/catalog_db?createDatabaseIfNotExist=true
 spring.datasource.username=root
-spring.datasource.password=    # Isi password MySQL Anda (jika ada)
+spring.datasource.password=${DB_PASSWORD:}
+app.jwt.secret=${JWT_SECRET}
 ```
+
+Atur `DB_PASSWORD` dan `JWT_SECRET` di environment terminal sebelum menjalankan aplikasi. Buat JWT secret Base64 minimal 32 byte, misalnya dengan `openssl rand -base64 32`. Jangan masukkan nilai secret atau password ke Git.
 
 ### STEP 4: Build & Run
 ```bash
 # Menggunakan Maven
-mvn clean install
-mvn spring-boot:run
+bash ./mvnw clean install
+bash ./mvnw spring-boot:run
 
 # Atau menggunakan IDE (VS Code, IntelliJ) → Run Application.java
 ```
 
-Server berjalan di: `http://localhost:8080`
+Server berjalan di: `http://localhost:8081`
 
 ---
 
